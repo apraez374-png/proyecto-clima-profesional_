@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EuroWeather | Pronóstico para tus viajes</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Barra de navegación -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <div class="logo">
+                <span class="logo-icon">🌍</span>
+                <h1>Euro<span>Weather</span></h1>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home">Inicio</a></li>
+                <li><a href="#forecast">Pronóstico</a></li>
+                <li><a href="#cities">Ciudades</a></li>
+                <li><a href="#contact">Contacto</a></li>
+                <li><button class="btn-reserva" id="reservaBtn">Reservar Viaje</button></li>
+            </ul>
+            <button class="hamburger" id="hamburger">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Encabezado principal -->
+    <header class="hero" id="home">
+        <div class="container hero-container">
+            <div class="hero-text">
+                <h2>Pronóstico meteorológico para tu próxima aventura en Europa</h2>
+                <p>Consulta el tiempo en las principales ciudades europeas y planifica tu viaje con total confianza. Información precisa para 7 días.</p>
+                <button class="btn-primary" id="explorarBtn">
+                    Explorar Destinos <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+            <div class="hero-image">
+                <div class="weather-icon-large">
+                    <i class="fas fa-sun"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Contenido principal -->
+    <main class="container main-content">
+        <!-- Selector de ciudades -->
+        <section class="city-selector" id="cities">
+            <div class="section-header">
+                <h2>Pronóstico de 7 días</h2>
+                <p>Selecciona una ciudad europea para ver el pronóstico meteorológico detallado</p>
+            </div>
+            
+            <div class="selector-container">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <select id="citySelect" class="city-dropdown">
+                        <option value="" disabled selected>Selecciona una ciudad</option>
+                    </select>
+                </div>
+                
+                <div class="quick-cities">
+                    <p>Ciudades populares:</p>
+                    <div class="city-buttons">
+                        <!-- Los botones se cargan con JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Indicador de carga -->
+        <div class="loading-container" id="loadingContainer">
+            <div class="loading-spinner"></div>
+            <p>Cargando pronóstico meteorológico...</p>
+        </div>
+
+        <!-- Mensaje de error -->
+        <div class="error-container" id="errorContainer" style="display: none;">
+            <i class="fas fa-exclamation-triangle"></i>
+            <h3>Error al cargar datos</h3>
+            <p id="errorMessage">No se pudo obtener el pronóstico meteorológico. Por favor, inténtalo de nuevo más tarde.</p>
+            <button class="btn-secondary" id="retryBtn">Reintentar</button>
+        </div>
+
+        <!-- Tarjetas de pronóstico -->
+        <section class="forecast-section" id="forecast">
+            <div class="current-weather" id="currentWeather" style="display: none;">
+                <!-- Información actual se carga con JavaScript -->
+            </div>
+            
+            <h3 class="forecast-title">Pronóstico para los próximos 7 días</h3>
+            <div class="forecast-cards" id="forecastCards">
+                <!-- Las tarjetas se cargan con JavaScript -->
+            </div>
+        </section>
+
+        <!-- Información adicional -->
+        <section class="info-section">
+            <div class="info-card">
+                <i class="fas fa-calendar-check"></i>
+                <h3>Planifica tu viaje</h3>
+                <p>Conoce el clima ideal para visitar cada destino y organiza tus actividades al aire libre.</p>
+            </div>
+            <div class="info-card">
+                <i class="fas fa-suitcase-rolling"></i>
+                <h3>Empaca inteligente</h3>
+                <p>Saber el pronóstico te ayuda a llevar la ropa y accesorios adecuados para tu viaje.</p>
+            </div>
+            <div class="info-card">
+                <i class="fas fa-hand-holding-usd"></i>
+                <h3>Mejores precios</h3>
+                <p>Reserva con EuroWeather y obtén descuentos exclusivos en paquetes de viaje.</p>
+                <button class="btn-info" id="offerBtn">Ver Ofertas</button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Pie de página -->
+    <footer class="footer" id="contact">
+        <div class="container footer-container">
+            <div class="footer-section">
+                <div class="logo">
+                    <span class="logo-icon">🌍</span>
+                    <h2>Euro<span>Weather</span></h2>
+                </div>
+                <p>Tu compañero de confianza para planificar viajes por Europa con información meteorológica precisa y actualizada.</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Enlaces rápidos</h3>
+                <ul>
+                    <li><a href="#home">Inicio</a></li>
+                    <li><a href="#forecast">Pronóstico</a></li>
+                    <li><a href="#cities">Ciudades</a></li>
+                    <li><a href="#contact">Contacto</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Contacto</h3>
+                <ul>
+                    <li><i class="fas fa-map-marker-alt"></i> Calle Viajes 123, Madrid, España</li>
+                    <li><i class="fas fa-phone"></i> +34 900 123 456</li>
+                    <li><i class="fas fa-envelope"></i> info@euroweather.com</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <div class="container">
+                <p>&copy; 2023 EuroWeather. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal de reserva -->
+    <div class="modal" id="reservaModal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2><i class="fas fa-plane"></i> Reserva tu viaje</h2>
+            <p>Completa el formulario y un agente de viajes se pondrá en contacto contigo para personalizar tu experiencia.</p>
+            <form id="reservaForm">
+                <div class="form-group">
+                    <label for="nombre">Nombre completo</label>
+                    <input type="text" id="nombre" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Correo electrónico</label>
+                    <input type="email" id="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="destino">Destino de interés</label>
+                    <select id="destino" required>
+                        <option value="" disabled selected>Selecciona un destino</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-primary">Solicitar reserva</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
